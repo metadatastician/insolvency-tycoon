@@ -48,7 +48,20 @@ record, learner beliefs and normative case state.
 
 This repository is Guix-first and based on the inspected RSR template. It does
 not use a Nix flake. A standalone release and Wolfi image are designed to run
-without an estate checkout or network access. `just --list` prints the full
+without an estate checkout or network access.
+
+Prerequisites (`guix shell -m build/guix.scm` provides the first three):
+
+* `just` and `bash`
+* `zig` 0.16.0 (the version CI pins) for `just build`, `just run`, `just test`
+  and most other recipes
+* `idris2` (0.7.0 was inspected) for `just prove`, and therefore `just check`;
+  `just doctor` also reports it as required
+* optional, not in the Guix manifest: `nerdctl` with a running containerd (and
+  BuildKit for `just container-build`) for the container recipes, and the
+  AffineScript compiler for `just typecheck`
+
+`just --list` prints the full
 recipe list; the ones a contributor reaches for most are:
 
 [source,sh]
@@ -61,7 +74,8 @@ just test                    # zig tests + ABI drift + scenario + prohibited-sta
 just test-golden             # golden-path replay
 just prove                   # Idris2 typecheck of the proof-bearing ABI
 just run                     # native home screen
-just container-build/-run    # nerdctl Wolfi image
+just container-build         # nerdctl Wolfi image
+just container-run           # run that image with no network
 just check                   # the umbrella quality gate — see "Quality gates" below
 ----
 

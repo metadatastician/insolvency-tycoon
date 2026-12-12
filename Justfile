@@ -126,6 +126,7 @@ hidden-truth:
     ./tools/check-hidden-truth.sh
 
 test-hidden-truth-gate:
+    test -d dist/sim-insolvency-learner || { just build && ./tools/package-standalone.sh learner; }
     ./tools/test-hidden-truth-scanner.sh
 
 clean:
